@@ -54,3 +54,7 @@ Built with the skill; they land in `examples/` as they're finished.
 
 To try one, copy it out of this repo first. Agents also read `AGENTS.md` and
 `CLAUDE.md` from parent folders, so a nested copy picks up this repo's files too.
+
+## Licence
+
+MIT. Copy the skill, change it, share it.
