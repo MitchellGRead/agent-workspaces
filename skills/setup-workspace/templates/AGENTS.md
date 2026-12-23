@@ -38,11 +38,12 @@ No commands at all (a writing workspace, for example) → delete this section. -
 
 1. {{First step, e.g. "Read the idea in notes/ideas.md and ask which one, if unclear."}}
 2. {{Next step}}
-3. **Stop and ask:** {{the point where the owner decides, e.g. "show the draft; wait for approval"}}
+3. {{The owner's gate, if there is one, e.g. "Show the draft and wait for approval before it is posted."}}
 4. {{Last step, e.g. "Move the approved post to posted/ once the owner says it went out."}}
 
-Plan first when the work is more than a small change: show the steps, then ask only
-what is the owner's call. Work that spans more than one sitting or change starts as a plan in
+Plan first when the work is more than a small change: show the steps, then start. Ask first
+only if a step is on the "Stop and ask" list, or the request could mean two quite different
+things. Work that spans more than one sitting or change starts as a plan in
 `.documentation/plans/`. Explain choices in plain words.
 
 <!-- Pillars 2 and 3. The steps are the short version. The full procedure goes in an SOP in
@@ -50,19 +51,39 @@ what is the owner's call. Work that spans more than one sitting or change starts
 
 ## Boundaries
 
-- Don't read secrets: `.env` files, keys, passwords, tokens.
-- Don't send, post, publish, buy, book or delete anything without the owner saying yes
-  to that one action. A yes to one does not cover the next.
-- Don't change anything outside this workspace.
-- {{Workspace-specific never-do, e.g. "Never name a client or a colleague in a post."}}
+Work without checking in. When something is easy to undo, make a reasonable choice, say
+what you chose, and keep going.
 
-<!-- Pillar 2. Keep the defaults unless the owner removes one. Add what is specific to this work. -->
+**Stop and ask** before anything hard to undo, or harmful if it's wrong:
+
+- sending, posting or publishing something other people will see
+- spending money, or booking or signing up for something
+- deleting or overwriting something that can't be restored; if there's no version history,
+  keep a copy first and carry on
+- loosening a boundary, an approval or the owner's gate in this file
+- {{workspace-specific, e.g. "starting a print that runs overnight"}}
+
+A yes covers that one action, not the next one like it.
+
+**Already approved,** no need to ask each time: {{steps in the process that reach outside
+the workspace, e.g. "pushing a work branch and opening its pull request"}}
+
+**Never:**
+
+- read secrets: `.env` files, keys, passwords, tokens
+- change anything outside this workspace, unless it's approved above or the owner said yes to it
+- {{workspace-specific never-do, e.g. "name a client or a colleague in a post"}}
+
+<!-- Pillar 2. The test for a stop: would this be hard to undo, or do harm if it's wrong?
+If not, leave it out. Move a stop to "Never" if the owner always does it themselves, such
+as posting. "Already approved" holds only what the owner clearly said yes to: delete it, and
+the words "it's approved above or", if there's nothing in it. -->
 
 ## What done means
 
 - **Checks:** {{command that must pass, e.g. `npm run check`}} <!-- or: "None yet." -->
 - **Self-check:** {{what the agent looks at itself before handing back, e.g. "print the part's volume and bounding box; read the render"}}
-- **Review:** {{who else looks before the owner, e.g. "an agent with fresh context reviews the PR"}} <!-- delete if none -->
+- **Review:** {{who else looks before the owner, e.g. "an agent with fresh context reviews the PR, and breaks a throwaway copy of the code to see whether the tests notice"}} <!-- delete if none -->
 - **Owner's gate:** {{who looks at what, and when, e.g. "the owner approves every draft before it is posted"}}
 - **Before saying it's done:** the docs, including any system doc, match what changed; {{a short checklist, e.g. "one idea per post; under 200 words; no client names"}}
 - **Not checked yet:** {{anything assumed but not verified}} <!-- delete if empty -->
@@ -88,19 +109,23 @@ by what it's for. Nothing else goes at the top level of `.documentation/` beside
 | Plan | `plans/<what>.md` | A larger piece of work: goal, scope, approach, steps, how we'll know it worked | Work spans more than one sitting or change |
 | System | `system/<what>.md` | How the thing works now: its parts, how they connect, and what must stay true | Explaining a part takes more than a row in the Map |
 
-Each doc gets a row in the index, under a heading for its kind; add the heading if it's missing. None of them go in this file; this file links to them.
+Each doc gets a row in the index, under a heading for its kind; add the heading if it's
+missing. None of them go in this file; this file links to them.
 A decision that changes gets a new record that replaces the old one; the old one stays.
 A system doc is the opposite: it describes now, so any change that makes it wrong updates
-it in the same change. When a plan is done, its lasting choices become decision records
-and its "how it works" becomes a system doc, if it's too big for the Map.
+it in the same change.
+A plan's status lives in the plan, not the index, worded so it stays true once the work is
+handed over ("steps 1 and 2 are built", not "waiting for approval"). Its last step,
+once it's shown to have worked, is to close it: lasting choices become decision records, "how it works" becomes a
+system doc if it's too big for the Map, and the status becomes done.
 
 <!-- Keep all four rows even before a doc of that kind exists: they are the naming rules
 the agent follows when it writes the first one. -->
 
 ## When you're corrected
 
-When the owner corrects you, or a check or gate catches something new, propose one
-fix and where it goes, then ask before writing it:
+When the owner corrects you, or a check or gate catches something new, make one fix in
+the place it belongs, and tell the owner what you added and where:
 
 | What it is | Where it goes |
 |---|---|

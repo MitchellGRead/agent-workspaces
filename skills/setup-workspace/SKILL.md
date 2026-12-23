@@ -1,6 +1,6 @@
 ---
 name: setup-workspace
-description: Set up a folder so a coding agent can work in it, for any kind of work (software, marketing, video, 3D printing, personal admin, managing a team). Use when starting a new workspace or adding a new area to an existing one, e.g. "set up this workspace", "make this folder agent-ready", "add an area for X", "write an AGENTS.md for this". Starts from a proven AGENTS.md template, reads the folder first, then asks only what it can't work out, one pillar at a time.
+description: Set up a folder so a coding agent can work in it, for any kind of work (software, marketing, video, 3D printing, personal admin, managing a team). Use when starting a new workspace or adding a new area to an existing one, e.g. "set up this workspace", "make this folder agent-ready", "add an area for X", "write an AGENTS.md for this". Starts from a proven AGENTS.md template, reads the folder, researches how this kind of work is done well and talks it through with the owner, then settles only what's still open.
 ---
 
 # Set up a workspace
@@ -9,8 +9,8 @@ A **workspace** is a folder an agent works in. It's usually a git repo, but its
 contents can be anything. An **area** is a subfolder of a workspace with a purpose of
 its own (`marketing/` inside a personal workspace, for example).
 
-You set it up around five pillars. Every question you ask and every section you
-write belongs to one of them:
+You understand the work first (step 3), then set the workspace up around five pillars.
+Every section you write belongs to one of them:
 
 | # | Pillar | The question it answers | Where it lives |
 |---|---|---|---|
@@ -20,7 +20,13 @@ write belongs to one of them:
 | 4 | Verification | How do we know it's right? A spectrum from machine checks to the owner's gate | `AGENTS.md` "What done means" |
 | 5 | Learn | After verification, when something new turned up, where does it go? | `AGENTS.md` "When you're corrected" |
 
-The rule for pillar 4: **automate what you can; for the rest, decide where you'll check.**
+Two rules run through all of it:
+
+- **Verification: automate what you can; for the rest, decide where you'll check.**
+- **Boundaries: stop only for what is hard to undo, or does harm if it's wrong.** Sending,
+  publishing, spending and deleting for good are. Drafting, editing, restructuring and
+  trying things out are not: the agent makes a reasonable choice, says what it chose, and
+  keeps going. This holds for the workspace you write, and for you while you set it up.
 
 ## 1. Pick the mode
 
@@ -46,42 +52,89 @@ Never ask what you can find out. Before the first question:
   for it in the playback.
 - In add-area mode, read the root `AGENTS.md`: the area inherits its boundaries.
 
-Write down what you inferred for each pillar. You'll show it in each question turn.
+Write down what you inferred. You'll use it in the next two steps.
 
-## 3. Interview, one pillar per turn
+## 3. Understand the work
 
-Go through pillars 1 to 4 in order, one per turn. Each turn:
+Don't open with the pillars, and don't name them yet. First work out what the owner is
+trying to do and what doing it well looks like. A workspace built on a thin picture of
+the work ends up generic.
 
-1. Say in two or three lines what you already inferred for this pillar.
-2. Ask one to three questions, each with a suggested answer the owner can accept as is.
-3. Skip any question the folder already answered. End your turn after asking.
+1. **Get the picture.** If the folder and the request don't already tell you, ask one
+   open question: what are you trying to do, and what would make this workspace worth
+   having? Follow what they say. End your turn after asking.
+2. **Research it.** Look up how people who do this work well go about it: the usual
+   steps, common mistakes, what can be checked and how, and useful tools. Search the web
+   if you can; two or three searches are plenty for most work. Prefer people who do the
+   work over pages selling a tool for it. Keep the owner's
+   private details out of searches. If you can't search, say that you're working from
+   what you already know.
+3. **Bring back ideas.** In one short message:
+   - the work as you now understand it, in two or three lines
+   - three to five practices worth building in, each with why it matters *for this
+     owner*, and its source or "my judgement"
+   - where there's a real choice in how the workspace could run, two or three options
+     and the one you'd pick
+   - what you'd leave out for now
 
-Question bank (pick, don't recite):
+   Then ask what fits, what doesn't and what's missing. End your turn.
 
-- **1, Purpose.** What is this workspace for, in a sentence? Who is the work for?
-  What should never happen here, the things that belong somewhere else?
-- **2, Operating rules.** Which tools or commands do you use for this? Beyond the
-  defaults (secrets; sending, posting, buying or deleting; outside this folder), what
-  must the agent never do? Where should it stop and ask you?
-- **3, Process.** What do you do here again and again? Walk me through it once, step
-  by step. Have you already decided anything the agent should respect (each decision
-  becomes its own record)? Is a larger piece of work coming up that needs a plan?
-- **4, Verification.** What could a command or script check? What do you have to look
-  at yourself, and at which step? What does "done" mean here?
+Match the effort to the work: one round is enough for a small or familiar job. Go round
+again only if the answer changes the picture. Leave out practices the
+owner turned down. If they agreed in general ("mostly fits"), keep the ones they didn't
+mention, and list those as not confirmed in the playback.
+
+## 4. Settle what's still open
+
+Draft all four pillars yourself from the folder, the conversation and the research. Then
+ask only about what's missing and would change what you write. Group the questions, at
+most three per turn, across pillars if that's natural, each with a suggested answer the
+owner can accept as is. If nothing is open, go straight to the playback.
+
+Two things you never assume, so ask unless the owner has already said: which steps are
+approved in advance, and who reviews the work.
+
+What each pillar needs (a checklist for your draft, not a script to read out):
+
+- **1, Purpose.** What the workspace is for, in a sentence. Who the work is for. What
+  belongs somewhere else.
+- **2, Operating rules.** The tools and commands. What in this work is hard to undo or
+  does harm if it's wrong, so the agent must stop and ask. What it must never do. Don't
+  collect stops for things that are easy to undo; if the owner wants one, that's their call.
+- **3, Process.** What gets done again and again, step by step. **Which of those steps
+  reach outside the workspace but are fine without asking each time**, such as opening a
+  pull request. Only the owner's clear yes puts a step on that list. What has been decided
+  already, and why. A decision gets a record if someone might later question or undo it; a
+  plain rule goes in `AGENTS.md`. Any larger piece of work coming up that needs a plan.
+- **4, Verification.** What a command or script can check. What the owner has to look at,
+  and at which step. **Who reviews the work before it reaches the owner:** when a machine
+  can check most of it, suggest an agent with fresh context, told to break a
+  throwaway copy of the work and see whether the checks notice. When it can't, the owner
+  may be the only reviewer, and that's fine. What "done" means.
 
 Pillar 5 needs no questions: the template's "When you're corrected" section is the
 default. Mention it in the playback, and change it only if the owner asks.
 
-If an answer is vague, suggest a concrete version and ask if that's it. Don't move on
-with a guess.
+If an answer is vague on something that matters, suggest a concrete version. If part of
+your question went unanswered, or two answers disagree, don't quietly pick one: carry it
+into the playback.
 
-## 4. Play it back
+## 5. Play it back
 
-Before writing anything, play back the whole setup in at most ten lines: one or two
-per pillar, plus the files you're about to write. Ask the owner to confirm or correct.
-End your turn.
+Play back the whole setup in at most ten lines: one or two per pillar, plus the files
+you'll write. Below that, and outside the ten lines, list:
 
-## 5. Write the files
+- **Not confirmed:** anything you drafted that the owner hasn't seen or agreed to,
+  including reasons you supplied for a decision they made. Word each one as what you'll do
+  unless they object, so that a plain "looks good" settles it.
+- **Contradictions:** answers that disagree, and which one you'd go with
+
+End your turn and wait if there's a contradiction, or if something unconfirmed would be
+hard to undo or do harm if it's wrong: a step approved in advance, a "never", the owner's
+gate. Otherwise write the files in the same turn, and repeat the unconfirmed list in the
+hand back. They're easy to change.
+
+## 6. Write the files
 
 From `templates/` next to this file:
 
@@ -91,9 +144,10 @@ From `templates/` next to this file:
 | `CLAUDE.md` | one line: `@AGENTS.md` | Always. It makes Claude Code read `AGENTS.md`; other agents read `AGENTS.md` directly |
 | `.documentation/README.md` | `templates/documentation-README.md` | Always |
 | `.documentation/sop/<what-its-for>.md` | `templates/sop.md` | When the owner described a process in pillar 3 |
-| `.documentation/decisions/NNNN-<what>.md` | `templates/decision.md` | One per decision the owner stated in pillar 3, numbered from `0001` |
+| `.documentation/decisions/NNNN-<what>.md` | `templates/decision.md` | One per decision that needs a record (see pillar 3), numbered from `0001` |
 | `.documentation/plans/<what>.md` | `templates/plan.md` | Only when the owner described a larger piece of work coming up |
 | `.documentation/system/<what>.md` | `templates/system.md` | Only when the folder already holds something too complex for a row in the Map |
+| Folders and starter files the process needs, e.g. `drafts/` | no template | When the playback listed them. Git drops empty folders, so put a short `README.md` in each |
 | Root `AGENTS.md`, "Areas" table | one row | Add-area mode only |
 
 `system/` docs describe how something works **now**: its parts, how they connect, and
@@ -106,23 +160,31 @@ works" moves into a system doc, if it's too big for the Map.
 
 While you write:
 
+- Never replace a file that's already there. Add to it instead (put `@AGENTS.md` at the top
+  of an existing `CLAUDE.md`, for example), and say so in the hand back.
 - Fill every `{{placeholder}}` and remove every template comment. Delete a section
   that doesn't apply; don't leave it empty.
+- In a decision record, give the owner's reason. If they never gave one and didn't confirm
+  yours, write "The agent's reading, not confirmed:" in front of it.
 - Use the owner's words for things. If they call it a "draft", don't write "content
   item".
 - Only list commands you saw in the folder or the owner gave you. Anything assumed
   goes under "Not checked yet".
-- Don't create skills, hooks or CI. They come later, from pillar 5, once there's
-  something to automate.
+- Don't create scripts, skills, hooks or CI. They come later, from pillar 5, once there's
+  something to automate. If a check would be easy to automate, say so in the hand back.
 - Don't write outside the target folder, except the one "Areas" row in add-area mode.
 - Don't commit unless the owner asks.
 
-## 6. Check your own work
+## 7. Check your own work
 
 Before you hand back:
 
 - No `{{` and no `<!--` left in any file you wrote.
-- Every section in `AGENTS.md` traces to an answer or something you read in the folder.
+- Every section in `AGENTS.md` traces to an answer, something you read in the folder, or a
+  practice the owner agreed to.
+- Every "stop and ask" is for something hard to undo or harmful if wrong, or the owner
+  asked for it. No boundary forbids a step the process needs.
+- Everything under "Already approved" has the owner's clear yes behind it.
 - `AGENTS.md` is under about 120 lines. If it's longer, move procedures into
   `.documentation/` and link to them.
 - Every doc in `.documentation/` sits in its kind's folder (`sop/`, `decisions/`, `plans/`,
@@ -131,12 +193,12 @@ Before you hand back:
 - Every decision record states its cost, not only its benefits.
 - Every system doc describes what exists now, checked against the folder, not what's planned.
 
-## 7. Hand back
+## 8. Hand back
 
 Tell the owner, briefly:
 
 - What you wrote, with paths.
-- What's under "Not checked yet".
+- What's under "Not checked yet", and every choice you made that they didn't confirm.
 - **The first task to try**, a small real one, e.g. "draft one post from your ideas
   list". The setup is only proven when it's used. The owner's first corrections are
-  pillar 5 at work: offer to put each one where "When you're corrected" says it goes.
+  pillar 5 at work: put each one where "When you're corrected" says it goes.
