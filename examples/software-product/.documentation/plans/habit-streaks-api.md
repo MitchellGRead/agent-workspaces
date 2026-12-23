@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** in progress. Steps 1 and 2 are built; step 3 (streaks) is next. **Updated:** 2026-12-22.
+**Status:** done. All three steps are built. **Updated:** 2026-12-22.
 
 ## Goal
 
