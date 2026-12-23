@@ -71,7 +71,6 @@ what is the owner's call. Explain choices in plain words.
 - **Owner's gate:** the owner reviews and merges every PR.
 - **Before saying it's done:** the new test was seen failing first; the docs,
   including any system doc, match the behaviour; the PR includes the `pnpm check` output.
-- **Not checked yet:** CI is written but has never run. Remove this line once it passes.
 
 Don't loosen a check to get through it. If a check is wrong, say so and fix it as
 its own change.

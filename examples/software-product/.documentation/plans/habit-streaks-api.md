@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** in progress. Step 1 is built, not yet reviewed or merged. **Updated:** 2026-12-22.
+**Status:** in progress. Step 1 is built and passes CI; the owner hasn't merged it yet. **Updated:** 2026-12-22.
 
 ## Goal
 
@@ -84,8 +84,7 @@ listed here all look like `{ "error": "<what was wrong>" }`.
 
 Each step is one PR and follows [the SOP](../sop/change-the-api.md).
 
-1. **Skeleton:** project setup, `GET /health` with its test, `pnpm check`, and CI. Once CI
-   passes, remove the "Not checked yet" line from `AGENTS.md`.
+1. **Skeleton:** project setup, `GET /health` with its test, `pnpm check`, and CI.
 2. **Check-ins:** the database, `POST /habits` and `POST /habits/:id/check-ins`.
 3. **Streaks:** the streak function and `GET /habits/:id/streak`.
 
