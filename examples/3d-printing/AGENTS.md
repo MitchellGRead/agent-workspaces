@@ -19,7 +19,8 @@ the fit. Not here: printer firmware, and sending jobs to the printer.
 
 Python 3.12 with uv, build123d, trimesh, Blender (renders), Bambu Studio (slicing).
 Printer: Bambu Lab P2S, 0.4 mm nozzle, generic PLA. Run everything from this folder,
-after `uv sync`.
+after `uv sync`. Blender and Bambu Studio aren't in this folder: on macOS,
+`brew install --cask blender bambu-studio` (the owner installs them; ask, don't run it).
 
 | Command | What it does |
 |---|---|
