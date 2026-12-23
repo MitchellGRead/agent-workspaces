@@ -25,8 +25,6 @@ test.each([
   ["empty", { name: "" }],
   ["only spaces", { name: "   " }],
   ["not text", { name: 42 }],
-  ["in a body that is null", null],
-  ["in a body that isn't JSON", "{ nope"],
 ])("rejects a name that is %s", async (_case, body) => {
   const { post, db } = setUp();
 
@@ -35,4 +33,13 @@ test.each([
     body: { error: "name is required" },
   });
   expect(db.prepare("SELECT * FROM habits").all()).toEqual([]);
+});
+
+test.each(["{ nope", "null"])("rejects the body %s", async (body) => {
+  const { post } = setUp();
+
+  expect(await post("/habits", body)).toEqual({
+    status: 400,
+    body: { error: "body must be a JSON object" },
+  });
 });

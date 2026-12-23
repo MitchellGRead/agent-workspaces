@@ -42,7 +42,10 @@ test("two habits can be checked in on the same day", async () => {
   await post("/habits", { name: "Run" });
   await checkIn("2026-03-10");
 
-  expect((await post("/habits/2/check-ins", { date: "2026-03-10" })).status).toBe(201);
+  expect(await post("/habits/2/check-ins", { date: "2026-03-10" })).toEqual({
+    status: 201,
+    body: { habitId: 2, date: "2026-03-10" },
+  });
 });
 
 // The oldest date allowed is 7 days before today.
@@ -71,6 +74,7 @@ test.each([
   ["not text", 20260310],
   ["not a date", "yesterday"],
   ["in another format", "10/03/2026"],
+  ["padded with spaces", " 2026-03-10 "],
   ["missing its zeros", "2026-3-9"],
   ["a full timestamp", "2026-03-10T00:00:00Z"],
   ["a day that doesn't exist", "2026-02-30"],
@@ -82,12 +86,12 @@ test.each([
   expect(storedDates()).toEqual([]);
 });
 
-test("rejects a body that isn't JSON", async () => {
+test.each(["{ nope", "null"])("rejects the body %s", async (body) => {
   const { post } = await setUpHabit();
 
-  expect(await post("/habits/1/check-ins", "{ nope")).toEqual({
+  expect(await post("/habits/1/check-ins", body)).toEqual({
     status: 400,
-    body: { error: NOT_A_DATE },
+    body: { error: "body must be a JSON object" },
   });
 });
 

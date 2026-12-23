@@ -2,6 +2,8 @@ import { Hono, type Context } from "hono";
 import type { Db } from "./database.ts";
 import { checkInDateError } from "./dates.ts";
 
+const BAD_BODY = { error: "body must be a JSON object" };
+
 type Options = {
   db: Db;
   /** Returns today's date as YYYY-MM-DD. Passed in so tests can fix the date. */
@@ -20,7 +22,10 @@ export function createApp({ db, today }: Options) {
   app.get("/health", (c) => c.json({ status: "ok" }));
 
   app.post("/habits", async (c) => {
-    const name = await readText(c, "name");
+    const body = await readBody(c);
+    if (!body) return c.json(BAD_BODY, 400);
+
+    const name = typeof body.name === "string" ? body.name.trim() : "";
     if (!name) return c.json({ error: "name is required" }, 400);
 
     const { lastInsertRowid } = insertHabit.run(name);
@@ -33,7 +38,10 @@ export function createApp({ db, today }: Options) {
       return c.json({ error: "no such habit" }, 404);
     }
 
-    const date = await readText(c, "date");
+    const body = await readBody(c);
+    if (!body) return c.json(BAD_BODY, 400);
+
+    const { date } = body;
     const error = checkInDateError(date, today());
     if (error) return c.json({ error }, 400);
 
@@ -44,11 +52,10 @@ export function createApp({ db, today }: Options) {
   return app;
 }
 
-/** A text field from the JSON body, trimmed. Empty if the body or the field is unusable. */
-async function readText(c: Context, field: string): Promise<string> {
+/** The request's JSON body, or null if it isn't a JSON object. */
+async function readBody(c: Context): Promise<Record<string, unknown> | null> {
   const body: unknown = await c.req.json().catch(() => null);
-  const value = (body as Record<string, unknown> | null)?.[field];
-  return typeof value === "string" ? value.trim() : "";
+  return typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
 }
 
 function parseId(text: string): number | null {

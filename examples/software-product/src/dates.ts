@@ -7,7 +7,7 @@ export function utcToday(now = new Date()): string {
 }
 
 /** What's wrong with a check-in date, or null if it's fine. Rules: decision 0001. */
-export function checkInDateError(date: string, today: string): string | null {
+export function checkInDateError(date: unknown, today: string): string | null {
   if (!isRealDate(date)) return "date must be a real date, written YYYY-MM-DD";
 
   const daysAgo = (Date.parse(today) - Date.parse(date)) / DAY_IN_MS;
@@ -16,8 +16,8 @@ export function checkInDateError(date: string, today: string): string | null {
   return null;
 }
 
-function isRealDate(text: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+function isRealDate(text: unknown): text is string {
+  if (typeof text !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
 
   // JavaScript can roll 30 February over to 2 March, so check the date comes back unchanged.
   const time = Date.parse(`${text}T00:00:00Z`);
