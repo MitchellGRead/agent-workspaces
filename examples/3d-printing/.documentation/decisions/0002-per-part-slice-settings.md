@@ -19,6 +19,8 @@ off: it lies flat and its holes are teardrops.
 
 ## Why
 
+The agent's reading, not confirmed:
+
 - Strength and supports depend on the part; the printer and filament don't.
 - A per-part file means a re-slice months later uses the same settings for that part.
 - Supports are a choice per part, made in the open, instead of a global default that

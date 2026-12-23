@@ -19,6 +19,8 @@ so they're drawn as teardrops: a round hole lying on its side would sag at the t
 
 ## Why
 
+The agent's reading, not confirmed:
+
 - A script is something the agent can read, change and re-run, and a diff shows what
   changed.
 - Parameters make a fit a one-number change: "make the clearance 0.3" is one edit.

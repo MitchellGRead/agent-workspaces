@@ -31,9 +31,9 @@
 8. **I decide whether to print,** and print it myself. The agent never sends a job.
 9. **Measure.** I measure the print, try it on the real thing, and tell the agent how
    it fit.
-10. **Record.** The agent proposes a row for the fit doc: a clearance that worked moves
-    to *measured*; one that didn't gets the number that would have. I agree before
-    it's written. If the part changes, go back to step 2.
+10. **Record.** The agent updates the fit doc and tells me what it changed: a clearance
+    that worked moves to *measured*; one that didn't gets the number that would have.
+    If the part changes, go back to step 2.
 
 ## Done when
 
