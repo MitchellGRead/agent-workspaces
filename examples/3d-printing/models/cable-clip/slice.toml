@@ -1,0 +1,8 @@
+# Slice settings for this part, on top of printer/. Keys are Bambu Studio setting names.
+# tools/slice.py reads the nearest slice.toml above the part it slices.
+
+[settings]
+wall_loops = 3                 # the snap ring flexes; more walls, less cracking
+sparse_infill_density = "40%"
+sparse_infill_pattern = "gyroid"
+enable_support = false         # it lies flat and the holes are teardrops: nothing to hold up
