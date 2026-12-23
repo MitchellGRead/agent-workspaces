@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** in progress. Steps 1 and 2 are built; step 3 (streaks) is next. **Updated:** 2026-12-22.
+**Status:** done. All three steps are built. **Updated:** 2026-12-22.
 
 ## Goal
 
@@ -26,8 +26,8 @@ database driver is `better-sqlite3`: see [0002](../decisions/0002-sqlite-driver.
 date. HTTP tests call the app directly with Hono's `app.request()`, with no server running.
 
 Packages beyond the stack: `@hono/node-server` (the adapter that runs Hono on Node),
-`typescript`, `@types/node`, and ESLint with `typescript-eslint`. TypeScript stays on 6.0
-until `typescript-eslint` supports 7.
+`typescript`, `@types/node`, and ESLint with `typescript-eslint`. TypeScript stays on 6.0:
+see [0003](../decisions/0003-typescript-version.md).
 
 CI is one workflow in this folder, for when it is its own repo. The repo that holds this
 example has a second one at its root, because GitHub ignores workflows in subfolders.

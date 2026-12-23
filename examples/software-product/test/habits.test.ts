@@ -35,7 +35,7 @@ test.each([
   expect(db.prepare("SELECT * FROM habits").all()).toEqual([]);
 });
 
-test.each(["{ nope", "null"])("rejects the body %s", async (body) => {
+test.each(["{ nope", "null", "[]"])("rejects the body %s", async (body) => {
   const { post } = setUp();
 
   expect(await post("/habits", body)).toEqual({

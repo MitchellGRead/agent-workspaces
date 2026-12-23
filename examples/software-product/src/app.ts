@@ -1,8 +1,10 @@
 import { Hono, type Context } from "hono";
 import type { Db } from "./database.ts";
 import { checkInDateError } from "./dates.ts";
+import { calculateStreaks } from "./streaks.ts";
 
 const BAD_BODY = { error: "body must be a JSON object" };
+const NO_HABIT = { error: "no such habit" };
 
 type Options = {
   db: Db;
@@ -18,6 +20,9 @@ export function createApp({ db, today }: Options) {
   const insertCheckIn = db.prepare(
     "INSERT INTO check_ins (habit_id, date) VALUES (?, ?) ON CONFLICT DO NOTHING",
   );
+  const listCheckIns = db
+    .prepare<[number], string>("SELECT date FROM check_ins WHERE habit_id = ? ORDER BY date")
+    .pluck();
 
   app.get("/health", (c) => c.json({ status: "ok" }));
 
@@ -34,9 +39,7 @@ export function createApp({ db, today }: Options) {
 
   app.post("/habits/:id/check-ins", async (c) => {
     const habitId = parseId(c.req.param("id"));
-    if (habitId === null || !findHabit.get(habitId)) {
-      return c.json({ error: "no such habit" }, 404);
-    }
+    if (habitId === null || !findHabit.get(habitId)) return c.json(NO_HABIT, 404);
 
     const body = await readBody(c);
     if (!body) return c.json(BAD_BODY, 400);
@@ -47,6 +50,13 @@ export function createApp({ db, today }: Options) {
 
     const { changes } = insertCheckIn.run(habitId, date);
     return c.json({ habitId, date }, changes === 1 ? 201 : 200);
+  });
+
+  app.get("/habits/:id/streak", (c) => {
+    const habitId = parseId(c.req.param("id"));
+    if (habitId === null || !findHabit.get(habitId)) return c.json(NO_HABIT, 404);
+
+    return c.json({ habitId, ...calculateStreaks(listCheckIns.all(habitId), today()) });
   });
 
   return app;

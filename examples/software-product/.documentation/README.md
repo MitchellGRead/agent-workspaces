@@ -15,9 +15,10 @@ How an agent works here is in [`../AGENTS.md`](../AGENTS.md).
 |---|---|
 | [0001-streak-rule.md](decisions/0001-streak-rule.md) | Touching check-ins, dates or streak counts |
 | [0002-sqlite-driver.md](decisions/0002-sqlite-driver.md) | Touching the database or its dependencies |
+| [0003-typescript-version.md](decisions/0003-typescript-version.md) | Upgrading TypeScript or the linter |
 
 ## Plans
 
 | Plan | Status |
 |---|---|
-| [habit-streaks-api.md](plans/habit-streaks-api.md) | In progress: steps 1 and 2 of 3 are built |
+| [habit-streaks-api.md](plans/habit-streaks-api.md) | Done |

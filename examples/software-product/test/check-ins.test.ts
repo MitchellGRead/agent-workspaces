@@ -86,7 +86,7 @@ test.each([
   expect(storedDates()).toEqual([]);
 });
 
-test.each(["{ nope", "null"])("rejects the body %s", async (body) => {
+test.each(["{ nope", "null", "[]"])("rejects the body %s", async (body) => {
   const { post } = await setUpHabit();
 
   expect(await post("/habits/1/check-ins", body)).toEqual({
