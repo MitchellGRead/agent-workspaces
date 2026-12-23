@@ -37,28 +37,35 @@ Stack: Node 24, pnpm, TypeScript, Hono (HTTP), SQLite (storage), Vitest (tests).
 5. **Open a PR,** then have an agent with fresh context review it.
 
 Full steps: [`.documentation/sop/change-the-api.md`](.documentation/sop/change-the-api.md).
-Work bigger than one PR starts as a plan in `.documentation/plans/`.
-
-**Stop and ask** before:
-
-- adding a dependency beyond the stack above
-- changing the database schema
-- changing an existing endpoint's request or response
-- changing the streak rule
-
-Plan first when the work is more than a small change: show the steps, then ask only
-what is the owner's call. Explain choices in plain words.
+Show the plan, then start. Ask first only if a step is on the "Stop and ask" list, or the
+request could mean two quite different things. Explain choices in plain words.
 
 ## Boundaries
 
-- Don't read secrets: `.env` files, keys, passwords, tokens.
-- Don't send, post, publish, buy, book or delete anything without the owner saying yes
-  to that one action. A yes to one does not cover the next. The exception: pushing a
-  work branch and opening its PR is part of the process here.
-- Don't change anything outside this workspace.
-- Never add auth, hosting or deploy config.
-- Never skip, delete or weaken a test to make the checks pass.
-- Never commit straight to `main`, and never merge a PR.
+Work without checking in. If it's easy to undo, choose, say what you chose, and keep going.
+
+**Stop and ask** before anything hard to undo, harmful if it's wrong, or that the owner
+wants to decide:
+
+- publishing or sending anything outside this repo's pull requests
+- spending money or signing up for something
+- deleting or overwriting something git can't restore (`habits.db` is fine to delete)
+- loosening a boundary, an approval or the owner's gate in this file
+- adding a dependency beyond the stack above
+- changing the database schema, or an existing endpoint's request or response
+- changing the streak rule
+
+A yes covers that one action, not the next one like it.
+
+**Already approved,** no need to ask each time: pushing a work branch and opening its PR.
+
+**Never:**
+
+- read secrets: `.env` files, keys, passwords, tokens
+- change anything outside this workspace, unless the owner said yes to it
+- add auth, hosting or deploy config
+- skip, delete or weaken a test to make the checks pass
+- commit straight to `main`, or merge a PR
 
 ## What done means
 
@@ -67,7 +74,8 @@ what is the owner's call. Explain choices in plain words.
   duplicate day, a backfill that joins two streaks, the 7-day limit, and month and
   year boundaries.
 - **Review:** an agent with fresh context, not the one that wrote the code, reviews
-  the PR. Its findings are fixed or answered before the owner sees it.
+  the PR, and breaks a throwaway copy to see whether the tests notice. Its findings are
+  fixed or answered before the owner sees it.
 - **Owner's gate:** the owner reviews and merges every PR.
 - **Before saying it's done:** the new test was seen failing first; the docs,
   including any system doc, match the behaviour; the PR includes the `pnpm check` output.
@@ -89,16 +97,20 @@ by what it's for. Nothing else goes at the top level of `.documentation/` beside
 | Plan | `plans/<what>.md` | A larger piece of work: goal, scope, approach, steps, how we'll know it worked | Work spans more than one PR |
 | System | `system/<what>.md` | How the API works now: its parts, how they connect, and what must stay true | Explaining a part takes more than a row in the Map |
 
-Each doc gets a row in the index, under a heading for its kind; add the heading if it's missing. None of them go in this file; this file links to them.
+Each doc gets a row in the index, under a heading for its kind; add the heading if it's
+missing. None of them go in this file; this file links to them.
 A decision that changes gets a new record that replaces the old one; the old one stays.
 A system doc is the opposite: it describes now, so any change that makes it wrong updates
-it in the same change. When a plan is done, its lasting choices become decision records
-and its "how it works" becomes a system doc, if it's too big for the Map.
+it in the same change.
+A plan's status lives in the plan, not the index, worded so it stays true once the work is
+handed over ("steps 1 and 2 are built", not "waiting for approval"). Its last step,
+once it's shown to have worked, is to close it: lasting choices become decision records, "how it works" becomes a
+system doc if it's too big for the Map, and the status becomes done.
 
 ## When you're corrected
 
-When the owner corrects you, or a check or gate catches something new, propose one
-fix and where it goes, then ask before writing it:
+When the owner corrects you, or a check or gate catches something new, make one fix in
+the place it belongs, and tell the owner what you added and where:
 
 | What it is | Where it goes |
 |---|---|

@@ -19,6 +19,6 @@ How an agent works here is in [`../AGENTS.md`](../AGENTS.md).
 
 ## Plans
 
-| Plan | Status |
+| Plan | Covers |
 |---|---|
-| [habit-streaks-api.md](plans/habit-streaks-api.md) | Done |
+| [habit-streaks-api.md](plans/habit-streaks-api.md) | The first version of the API |

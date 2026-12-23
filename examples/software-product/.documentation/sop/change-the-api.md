@@ -14,10 +14,12 @@
 5. The agent runs `pnpm check` and fixes what it finds.
 6. The agent updates the docs if behaviour changed, including any system doc the change
    makes wrong. A new decision goes in
-   [`decisions/`](../decisions/). If the PR is a step in a plan, it updates the plan too.
+   [`decisions/`](../decisions/). If the PR is a step in a plan, it updates the plan too, and
+   the last one closes it.
 7. The agent opens a PR with what changed, why, and the `pnpm check` output. CI runs
    the same command.
-8. An agent with fresh context reviews the PR. It gets the PR and this workspace, not
+8. An agent with fresh context reviews the PR, and breaks a throwaway copy of the code
+   to see whether the tests notice. It gets the PR and this workspace, not
    the author's conversation.
 9. The author agent fixes or answers each finding, then runs `pnpm check` again.
 10. The owner reviews and merges.
