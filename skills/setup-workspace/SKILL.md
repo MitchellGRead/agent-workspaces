@@ -65,22 +65,31 @@ the work ends up generic.
 
 1. **Get the picture.** If the folder and the request don't already tell you, ask one
    open question: what are you trying to do, and what would make this workspace worth
-   having? Also ask whether they already do this work somewhere, such as another folder,
-   repo or set of scripts. Follow what they say. End your turn after asking.
-2. **Research it.** Look up how people who do this work well go about it: the usual
-   steps, common mistakes, what can be checked and how, and useful tools. Search the web
-   if you can; two or three searches are plenty for most work. Prefer people who do the
-   work over pages selling a tool for it. Keep the owner's
-   private details out of searches. If you can't search, say that you're working from
-   what you already know.
-3. **Find the tools.** Take the tools this work needs, from the folder, the owner and
-   your research, and check which are already on this machine: on the `PATH`, or where
-   the system keeps installed apps. If the owner already does this work somewhere else
-   and points you to it (another folder, repo or set of scripts), read it. Borrow its
-   patterns, never its personal content, and keep the new workspace working on its own.
-4. **Bring back ideas.** In one short message:
+   having? Follow what they say. End your turn after asking.
+2. **Research it, in a sub-agent.** If you can start a sub-agent, hand the research to
+   one: its searching stays out of the setup conversation and you keep only what it
+   found. Brief it with the work in two or three lines, without the owner's private
+   details (names, clients, paths), and ask for a short report, with a source or "my
+   judgement" for each item:
+   - **Practices:** how people who do this work well go about it, common mistakes, and
+     what can be checked and how.
+   - **Flows:** the steps people in this work repeat, from idea to finished, so you can
+     ask the owner which they already follow.
+   - **Tools:** what would help this workspace: what each does, free or paid, how to
+     install it, and whether it's already on this machine (on the `PATH`, or where the
+     system keeps installed apps).
+
+   Tell it to prefer people who do the work over pages selling a tool, and that two or
+   three searches per area are plenty. With no sub-agent, do the same yourself. If you
+   can't search at all, say that you're working from what you already know.
+
+   Treat the work as new. If the owner points you to something they already have, such
+   as another folder, repo or set of scripts, read it: borrow its patterns, never its
+   personal content, and keep the new workspace working on its own.
+3. **Bring back ideas.** In one short message:
    - the work as you now understand it, in two or three lines
-   - the tools: which are already here, which are missing, and how to get them
+   - the usual flows, as questions: which of these do you already do?
+   - the tools worth having: which are already here, which to install, and how
    - three to five practices worth building in, each with why it matters *for this
      owner*, and its source or "my judgement"
    - where there's a real choice in how the workspace could run, two or three options
@@ -204,8 +213,8 @@ Before you hand back:
   practice the owner agreed to.
 - Every command under "Checks" exists and you've run it. Anything else is under "Not
   checked yet".
-- Nothing depends on a file outside the workspace, including the folder or repo you
-  borrowed patterns from. Tools that live on the machine are named, with how to get them.
+- Nothing depends on a file outside the workspace, including any folder or repo the
+  owner pointed you to. Tools that live on the machine are named, with how to get them.
 - Every "stop and ask" is for something hard to undo or harmful if wrong, or the owner
   asked for it. No boundary forbids a step the process needs.
 - Everything under "Already approved" has the owner's clear yes behind it.
