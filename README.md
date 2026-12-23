@@ -53,8 +53,8 @@ Built with the skill; they land in `examples/` as they're finished.
 
 | Workspace | What it does | Where on the verification spectrum |
 |---|---|---|
-| `examples/software-product/` | A small habit-streak API | Machine-checked: tests and CI |
-| `examples/3d-printing/` | Designing printable parts | Mixed: self-checks and renders, then the physical print |
+| [`examples/software-product/`](examples/software-product/) | A small habit-streak API | Machine-checked: tests and CI |
+| [`examples/3d-printing/`](examples/3d-printing/) | Designing, slicing and printing parts | Mixed: self-checks, renders and slices, then the physical print |
 | `examples/marketing/` | Drafting LinkedIn posts | Owner's gate: you approve every post |
 
 To try one, copy it out of this repo first. Agents also read `AGENTS.md` and
