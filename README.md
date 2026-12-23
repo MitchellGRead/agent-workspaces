@@ -24,7 +24,7 @@ Writing and taste-led work need you to look. Most work is a mix. The rule:
 | | `AGENTS.md` | `.documentation/` | Skills |
 |---|---|---|---|
 | Read by | The agent, every session | You, and the agent when pointed there | The agent, when a task matches |
-| Holds | The map: purpose, rules, where things are, what "done" means | Your processes and decisions | A repeated procedure, packaged |
+| Holds | The map: purpose, rules, where things are, what "done" means | Your processes (SOPs), decisions, plans for larger work, and how the system works | A repeated procedure, packaged |
 | Rule | Short: a map, not a manual | The source of truth | Points to the docs; never the other way round |
 
 ## Use the skill

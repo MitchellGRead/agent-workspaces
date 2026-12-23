@@ -42,6 +42,8 @@ Never ask what you can find out. Before the first question:
   file types (`.stl`, `.mp4`, `.md` drafts). Note the commands you can see.
 - Check for git, and for secrets that must stay unread (`.env`, key files). Note
   where they are. Don't open them.
+- Note any part that takes more than a row in the Map to explain. Propose a system doc
+  for it in the playback.
 - In add-area mode, read the root `AGENTS.md`: the area inherits its boundaries.
 
 Write down what you inferred for each pillar. You'll show it in each question turn.
@@ -62,7 +64,8 @@ Question bank (pick, don't recite):
   defaults (secrets; sending, posting, buying or deleting; outside this folder), what
   must the agent never do? Where should it stop and ask you?
 - **3, Process.** What do you do here again and again? Walk me through it once, step
-  by step. Have you already decided anything the agent should respect?
+  by step. Have you already decided anything the agent should respect (each decision
+  becomes its own record)? Is a larger piece of work coming up that needs a plan?
 - **4, Verification.** What could a command or script check? What do you have to look
   at yourself, and at which step? What does "done" mean here?
 
@@ -87,8 +90,19 @@ From `templates/` next to this file:
 | `AGENTS.md` | `templates/AGENTS.md` | Always |
 | `CLAUDE.md` | one line: `@AGENTS.md` | Always. It makes Claude Code read `AGENTS.md`; other agents read `AGENTS.md` directly |
 | `.documentation/README.md` | `templates/documentation-README.md` | Always |
-| `.documentation/sop-<what-its-for>.md` | `templates/sop.md` | When the owner described a process in pillar 3 |
+| `.documentation/sop/<what-its-for>.md` | `templates/sop.md` | When the owner described a process in pillar 3 |
+| `.documentation/decisions/NNNN-<what>.md` | `templates/decision.md` | One per decision the owner stated in pillar 3, numbered from `0001` |
+| `.documentation/plans/<what>.md` | `templates/plan.md` | Only when the owner described a larger piece of work coming up |
+| `.documentation/system/<what>.md` | `templates/system.md` | Only when the folder already holds something too complex for a row in the Map |
 | Root `AGENTS.md`, "Areas" table | one row | Add-area mode only |
+
+`system/` docs describe how something works **now**: its parts, how they connect, and
+what must stay true. Decisions say why; plans say what's next. Write one when explaining
+a part takes more than a row in the Map, e.g. `system/streak-calculation.md`. An
+empty folder has nothing to describe yet, so it gets none at setup; a folder with a lot
+already in it may need one, even in new-workspace mode. Any change that
+makes a system doc wrong updates it in the same change. When a plan is done, its "how it
+works" moves into a system doc, if it's too big for the Map.
 
 While you write:
 
@@ -111,7 +125,11 @@ Before you hand back:
 - Every section in `AGENTS.md` traces to an answer or something you read in the folder.
 - `AGENTS.md` is under about 120 lines. If it's longer, move procedures into
   `.documentation/` and link to them.
-- Every doc in `.documentation/` has a row in its `README.md`.
+- Every doc in `.documentation/` sits in its kind's folder (`sop/`, `decisions/`, `plans/`,
+  `system/`) and has a row in its `README.md`, under its kind. Only `README.md` sits at
+  the top level.
+- Every decision record states its cost, not only its benefits.
+- Every system doc describes what exists now, checked against the folder, not what's planned.
 
 ## 7. Hand back
 
