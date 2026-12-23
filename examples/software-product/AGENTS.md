@@ -10,7 +10,7 @@ so clear beats clever. It is not a real product: no auth, no hosting.
 | `AGENTS.md` | This guide. The source of truth for how an agent works here |
 | `.documentation/` | The owner's processes, decisions, plans and how things work. Index: `.documentation/README.md` |
 | `.documentation/decisions/` | What has been decided and why. Read the streak rule before touching streak logic |
-| `.documentation/plans/` | Larger work, planned, in progress or done. `habit-streaks-api.md` lists every endpoint, with examples |
+| `.documentation/plans/` | Larger work, planned, in progress or done. `habit-streaks-api.md` has the first version's endpoints, with examples |
 | `src/` | The API. `app.ts` has the routes, `dates.ts` the check-in date rules, `streaks.ts` the streak calculation, `database.ts` the tables; `server.ts` starts it all |
 | `test/` | Tests. They call the app directly, with an in-memory database and a date the test picks |
 | `.github/workflows/check.yml` | CI. Runs `pnpm check` once this folder is its own repo |
