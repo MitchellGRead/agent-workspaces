@@ -32,7 +32,9 @@ root already says, such as shared boundaries. -->
 | {{command}} | {{what it does, and when to run it}} |
 
 <!-- Pillar 2, operating rules. List only commands seen in the folder or given by the owner.
-No commands at all (a writing workspace, for example) → delete this section. -->
+For a tool that isn't in the folder, say where it comes from: an app or CLI to install,
+and how the agent finds it. No commands at all (a writing workspace, for example) →
+delete this section. -->
 
 ## How work happens here
 
@@ -93,7 +95,8 @@ its own change.
 
 <!-- Pillar 4, verification. It's a spectrum: automate what you can, and for the rest,
 decide where you'll check. Software sits near "checks". Writing and taste-led work
-sit near "owner's gate". Most work is a mix. -->
+sit near "owner's gate". Most work is a mix. "Checks" lists only commands that exist
+and have been run; a check still to build goes under "Not checked yet". -->
 
 ## Docs
 
