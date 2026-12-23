@@ -1,0 +1,24 @@
+{
+ "part": "models/cable-clip/out/cable-clip.3mf",
+ "ok": true,
+ "error": null,
+ "presets": {
+  "printer": "printer.json",
+  "process": "process.json",
+  "filament": "filament.json"
+ },
+ "overrides": {
+  "wall_loops": 3,
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "enable_support": false
+ },
+ "minutes": 7.3,
+ "grams": 1.16,
+ "layers": 50,
+ "supports_on": false,
+ "supports_used": false,
+ "overhang_mm2": 0.0,
+ "warnings": [],
+ "sliced": "models/cable-clip/out/sliced/cable-clip.gcode.3mf"
+}

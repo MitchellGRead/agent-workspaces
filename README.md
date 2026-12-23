@@ -41,8 +41,8 @@ Copy `skills/setup-workspace/` into your agent's skills folder:
 Then open the folder you want to set up and ask: *"set up this workspace"*, or
 *"add an area for marketing"* in a workspace that already has an `AGENTS.md`.
 
-The agent reads the folder, looks into how this kind of work is done well, and talks
-through ideas with you. Then it asks only what's still open, plays the setup back, and
+The agent reads the folder, looks into how this kind of work is done well and which
+tools you already have, and talks through ideas with you. Then it asks only what's still open, plays the setup back, and
 writes `AGENTS.md`, `CLAUDE.md` (one line that points Claude Code
 at `AGENTS.md`) and `.documentation/`. Then it suggests a first real task. Your
 corrections on that task are what make the workspace good.
