@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** in progress. Step 1 is built and passes CI; the owner hasn't merged it yet. **Updated:** 2026-12-22.
+**Status:** in progress. Steps 1 and 2 are built; step 3 (streaks) is next. **Updated:** 2026-12-22.
 
 ## Goal
 
@@ -35,12 +35,13 @@ example has a second one at its root, because GitHub ignores workflows in subfol
 ### Endpoints
 
 In these examples, today is 2026-03-10 (UTC). The errors
-listed here all look like `{ "error": "<what was wrong>" }`.
+listed here all look like `{ "error": "<what was wrong>" }`. Both `POST` endpoints also
+return a 400 if the body isn't a JSON object.
 
 | Endpoint | Does | Success | Errors |
 |---|---|---|---|
 | `GET /health` | Says the API is up | 200 | none |
-| `POST /habits` | Creates a habit | 201 | 400: name missing or blank |
+| `POST /habits` | Creates a habit. Spaces around the name are removed | 201 | 400: name missing or blank |
 | `POST /habits/:id/check-ins` | Records a day | 201, or 200 if that day was already recorded | 400: not a real `YYYY-MM-DD` date, over 7 days old, or in the future. 404: no such habit |
 | `GET /habits/:id/streak` | Returns both streaks | 200 | 404: no such habit |
 
