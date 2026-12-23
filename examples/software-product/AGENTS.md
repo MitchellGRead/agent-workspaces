@@ -11,8 +11,8 @@ so clear beats clever. It is not a real product: no auth, no hosting.
 | `.documentation/` | The owner's processes, decisions, plans and how things work. Index: `.documentation/README.md` |
 | `.documentation/decisions/` | What has been decided and why. Read the streak rule before touching streak logic |
 | `.documentation/plans/` | Larger work, planned and in progress. Start with `habit-streaks-api.md`: it says which endpoints exist so far |
-| `src/` | The API. `app.ts` has the routes; `server.ts` starts it on a port |
-| `test/` | Tests. They call `app` directly, with no server running |
+| `src/` | The API. `app.ts` has the routes, `dates.ts` the check-in date rules, `database.ts` the tables; `server.ts` starts it all |
+| `test/` | Tests. They call the app directly, with an in-memory database and a date the test picks |
 | `.github/workflows/check.yml` | CI. Runs `pnpm check` once this folder is its own repo |
 
 ## Tools and commands
@@ -23,7 +23,7 @@ Stack: Node 24, pnpm, TypeScript, Hono (HTTP), SQLite (storage), Vitest (tests).
 |---|---|
 | `pnpm install` | Installs dependencies. Run it first |
 | `pnpm check` | Typecheck, lint and tests in one go. Run it before every PR |
-| `pnpm dev` | Runs the API at `http://localhost:3000` and restarts on changes. Set `PORT` to change the port |
+| `pnpm dev` | Runs the API at `http://localhost:3000` and restarts on changes. Set `PORT` to change the port. Data goes in `habits.db`, which git ignores; delete it to start again |
 | `pnpm test` | Tests only |
 | `pnpm typecheck` | Types only |
 | `pnpm lint` | Lint only |

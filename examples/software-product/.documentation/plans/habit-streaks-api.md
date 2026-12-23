@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** in progress. Step 1 is built and passes CI; the owner hasn't merged it yet. **Updated:** 2026-12-22.
+**Status:** in progress. Step 1 is merged. Step 2 is built, not yet merged. **Updated:** 2026-12-22.
 
 ## Goal
 

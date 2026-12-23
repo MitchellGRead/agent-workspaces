@@ -20,4 +20,4 @@ How an agent works here is in [`../AGENTS.md`](../AGENTS.md).
 
 | Plan | Status |
 |---|---|
-| [habit-streaks-api.md](plans/habit-streaks-api.md) | In progress: step 1 of 3 |
+| [habit-streaks-api.md](plans/habit-streaks-api.md) | In progress: step 2 of 3 |
