@@ -63,18 +63,19 @@ Don't open with the pillars, and don't name them yet. First work out what the ow
 trying to do and what doing it well looks like. A workspace built on a thin picture of
 the work ends up generic.
 
-1. **Get the picture.** If the folder and the request don't already tell you, ask one
-   open question: what are you trying to do, and what would make this workspace worth
-   having? Follow what they say. End your turn after asking.
+1. **Get the picture.** Before any research, ask what they're trying to do, how they
+   do it today (the steps and tools, even if it's rough or only in their head), and
+   what would make this workspace worth having. Skip what the folder and the request
+   already tell you. Follow what they say. End your turn after asking.
 2. **Research it, in a sub-agent.** If you can start a sub-agent, hand the research to
    one: its searching stays out of the setup conversation and you keep only what it
-   found. Brief it with the work in two or three lines, without the owner's private
-   details (names, clients, paths), and ask for a short report, with a source or "my
-   judgement" for each item:
+   found. Brief it with the work and how the owner does it today, in a few lines,
+   without their private details (names, clients, paths). Ask for a short report that
+   builds on what they already do, with a source or "my judgement" for each item:
    - **Practices:** how people who do this work well go about it, common mistakes, and
      what can be checked and how.
-   - **Flows:** the steps people in this work repeat, from idea to finished, so you can
-     ask the owner which they already follow.
+   - **Flows:** the steps people in this work repeat, from idea to finished, and which
+     of them the owner's current way leaves out.
    - **Tools:** what would help this workspace: what each does, free or paid, how to
      install it, and whether it's already on this machine (on the `PATH`, or where the
      system keeps installed apps).
@@ -88,7 +89,7 @@ the work ends up generic.
    personal content, and keep the new workspace working on its own.
 3. **Bring back ideas.** In one short message:
    - the work as you now understand it, in two or three lines
-   - the usual flows, as questions: which of these do you already do?
+   - steps their current way leaves out that are worth adding, and why
    - the tools worth having: which are already here, which to install, and how
    - three to five practices worth building in, each with why it matters *for this
      owner*, and its source or "my judgement"
