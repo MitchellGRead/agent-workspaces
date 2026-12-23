@@ -1,0 +1,36 @@
+# Checks examples/software-product/ in this repo. The example has its own copy of this
+# workflow in its .github/ folder, for when it is copied out. Keep the two in step.
+name: software-product
+
+on:
+  pull_request:
+    paths:
+      - examples/software-product/**
+      - .github/workflows/software-product.yml
+  push:
+    branches: [main]
+    paths:
+      - examples/software-product/**
+      - .github/workflows/software-product.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/software-product
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: examples/software-product/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: examples/software-product/.node-version
+          cache: pnpm
+          cache-dependency-path: examples/software-product/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
