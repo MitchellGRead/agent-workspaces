@@ -10,7 +10,7 @@
    [`fit-and-tolerance.md`](../system/fit-and-tolerance.md) for the clearances, then
    proposes the shape, how it sits on the bed and the parameters it will expose.
    I agree before anything is modelled. A part that takes more than one sitting gets
-   a plan in [`plans/`](../plans/).
+   a plan in `.documentation/plans/`.
 2. **Design.** The agent writes `models/<part>/<name>.py` following
    [decision 0001](../decisions/0001-build123d-on-the-bed.md), and a `slice.toml` for
    the part's walls, infill and supports ([decision 0002](../decisions/0002-per-part-slice-settings.md)).
@@ -47,5 +47,6 @@
 - Slicer settings come from `printer/`, then the part's `slice.toml`, then `--set`.
   To try a setting once, use `--set` (`--set wall_loops=4`); to keep it, put it in
   `slice.toml`.
-- The Bambu Studio CLI ignores a preset's `inherits` chain, so `tools/slice.py`
-  resolves it. Don't call the CLI directly: it silently falls back to a 200 mm bed.
+- The Bambu Studio CLI ignores a preset's `inherits` and `include` keys, so
+  `tools/slice.py` resolves them. Don't call the CLI directly: it silently falls back
+  to a 200 mm bed and generic start G-code.

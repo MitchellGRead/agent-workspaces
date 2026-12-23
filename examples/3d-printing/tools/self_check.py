@@ -2,10 +2,11 @@
 
     uv run python tools/self_check.py models/cable-clip/out/cable-clip.stl
 
-Fails (exit 1) if the mesh isn't watertight, isn't exactly one body, or has no
-volume. Reports volume and bounding box, so a wrong size shows. Warns about
-overhangs steeper than 45 degrees off the bed; a warning doesn't fail the check,
-but the slice step fails on it unless the part's slice.toml turns supports on.
+Fails (exit 1) if the mesh isn't watertight, isn't exactly one body, has no
+volume, or doesn't sit on the bed at z = 0. Reports volume and bounding box, so a
+wrong size shows. Warns about overhangs steeper than 45 degrees off the bed; a
+warning doesn't fail the check, but the slice step fails on it unless the part's
+slice.toml turns supports on.
 """
 from __future__ import annotations
 
@@ -20,6 +21,9 @@ OVERHANG_WARN_MM2 = 10.0   # below this, it's facet noise or a tiny bridge the p
 
 
 def check(path: Path) -> bool:
+    if not path.exists():
+        print(f"{path}\n  FAIL        file not found")
+        return False
     m = trimesh.load(path, force="mesh")
     lo, hi = m.bounds
     size = hi - lo

@@ -20,7 +20,7 @@ off: it lies flat and its holes are teardrops.
 ## Why
 
 - Strength and supports depend on the part; the printer and filament don't.
-- A per-part file means a re-slice months later gives the same result.
+- A per-part file means a re-slice months later uses the same settings for that part.
 - Supports are a choice per part, made in the open, instead of a global default that
   hides an overhang.
 
@@ -30,3 +30,5 @@ off: it lies flat and its holes are teardrops.
   (`sliced/<part>.json`) shows what was used.
 - A change in `printer/` changes every part's slice, which is why it's a stop-and-ask.
 - The keys are Bambu Studio's. Moving to another slicer means renaming them.
+- The presets come from whichever Bambu Studio is installed, so an update to it can
+  change a slice without any change here.

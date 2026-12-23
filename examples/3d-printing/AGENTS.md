@@ -77,8 +77,8 @@ using a clearance that isn't in the fit doc yet. Explain choices in plain words.
 - **Done** means printed and it fits: I've measured it and tried it on the real thing.
 - **Before saying it's done:** report time and grams; the fit doc has any clearance
   we proved or disproved; the docs match what changed.
-- **Not checked yet:** render and slice tried on macOS only (elsewhere, set `$BLENDER`
-  and `$BAMBU_STUDIO`). No clearance in the fit doc has been printed yet.
+- **Not checked yet:** render and slice run on macOS only; `slice.py` reads presets
+  from the macOS app's layout. No clearance in the fit doc has been printed yet.
 
 Don't loosen a check to get through it. If a check is wrong, say so and fix it as
 its own change.

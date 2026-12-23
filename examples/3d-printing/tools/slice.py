@@ -15,11 +15,12 @@ Keys are Bambu Studio's own setting names. Output goes to sliced/ next to the in
 (the settings used, time, grams and warnings). Nothing is sent to the printer.
 
 Exits 1 if slicing fails or there's a warning: Bambu's own (e.g. "floating cantilever"),
-or overhangs over 45 degrees while supports are off.
+or overhangs over 45 degrees while supports are off. Exits 2 if Bambu Studio isn't installed.
 
 Why we resolve presets ourselves: the Bambu Studio CLI ignores a preset's `inherits`
-chain, so a partial preset silently falls back to defaults (a 200 mm bed, for one).
-We flatten the chain and hand it complete settings.
+and `include` keys, so a partial preset silently falls back to defaults: a 200 mm bed,
+or generic start G-code instead of the printer's own. We resolve both and hand it
+complete settings. Presets are read from the macOS app's layout.
 """
 from __future__ import annotations
 
@@ -49,7 +50,8 @@ KINDS = {"printer": "machine", "process": "process", "filament": "filament"}   #
 def find_slicer() -> Path:
     path = Path(os.environ.get("BAMBU_STUDIO", MAC_APP))
     if not path.exists():
-        sys.exit("No slice: Bambu Studio isn't installed (or set $BAMBU_STUDIO to its binary).")
+        print("No slice: Bambu Studio isn't installed (or set $BAMBU_STUDIO to its binary).")
+        sys.exit(2)
     return path
 
 
@@ -66,34 +68,46 @@ def system_presets(slicer: Path, kind: str) -> dict[str, Path]:
     return found
 
 
-def flatten(slicer: Path, ours: str) -> dict:
-    """printer/<ours>.json merged over its whole system-preset chain, root first."""
-    kind = KINDS[ours]
-    own = json.loads((PRINTER_DIR / f"{ours}.json").read_text())
-    presets = system_presets(slicer, kind)
-    chain, parent = [own], own.get("inherits")
-    while parent:
-        if parent not in presets:
-            sys.exit(f"printer/{ours}.json: no Bambu {kind} preset named {parent!r}")
-        chain.append(json.loads(presets[parent].read_text()))
-        parent = chain[-1].get("inherits")
-    flat = {}
-    for layer in reversed(chain):
-        flat.update(layer)
+def resolve(layer: dict, presets: dict[str, Path], where: str) -> dict:
+    """One preset with everything it builds on: its parent (`inherits`), then the
+    templates it pulls in (`include`, e.g. the printer's start G-code), then its own keys."""
+    def load(name: str) -> dict:
+        if name not in presets:
+            sys.exit(f"{where}: no Bambu preset named {name!r}")
+        return json.loads(presets[name].read_text())
+
+    flat = resolve(load(layer["inherits"]), presets, where) if layer.get("inherits") else {}
+    for name in layer.get("include", []):
+        flat.update(resolve(load(name), presets, where))
+    flat.update(layer)
     flat.pop("inherits", None)
+    flat.pop("include", None)
+    return flat
+
+
+def flatten(slicer: Path, ours: str) -> dict:
+    """printer/<ours>.json, fully resolved against Bambu's system presets."""
+    own = json.loads((PRINTER_DIR / f"{ours}.json").read_text())
+    flat = resolve(own, system_presets(slicer, KINDS[ours]), f"printer/{ours}.json")
     flat["name"] = own["inherits"]   # Bambu matches process to printer by these names
     flat["from"] = "system"
     return flat
 
 
 def set_value(flat: dict, key: str, value) -> None:
-    """Bambu stores values as strings, and per-extruder values as lists of strings."""
+    """Bambu stores values as strings, booleans as "1"/"0", and per-extruder values as
+    lists of strings. Anything else for a boolean ("true") would silently mean off."""
+    if isinstance(value, str) and value.lower() in ("true", "false", "yes", "no"):
+        value = value.lower() in ("true", "yes")
     text = ("1" if value else "0") if isinstance(value, bool) else str(value)
     flat[key] = [text] * max(1, len(flat[key])) if isinstance(flat.get(key), list) else text
 
 
 def part_settings(part: Path) -> tuple[dict, Path | None]:
+    """[settings] from the nearest slice.toml above the part, inside this workspace."""
     for folder in part.resolve().parents:
+        if folder != ROOT and ROOT not in folder.parents:
+            break
         spec = folder / "slice.toml"
         if spec.exists():
             return tomllib.loads(spec.read_text()).get("settings", {}), spec
@@ -119,14 +133,18 @@ def slice_part(part: Path, overrides: dict) -> dict:
     slicer = find_slicer()
     settings = {ours: flatten(slicer, ours) for ours in KINDS}
     for key, value in overrides.items():
-        # put each key in the file that already has it; anything new is a process setting
-        home = next((k for k in ("printer", "filament") if key in settings[k]), "process")
+        # put each key in the file that already has it; a key none has is a typo
+        home = next((k for k in KINDS if key in settings[k]), None)
+        if home is None:
+            sys.exit(f"{key!r} isn't a Bambu Studio setting in any of printer/'s presets; check the name")
         set_value(settings[home], key, value)
 
     out_dir = part.parent / "sliced"
     out_dir.mkdir(exist_ok=True)
     SCRATCH.mkdir(exist_ok=True)
-    stem = part.name.split(".")[0]
+    stem = part.stem
+    for old in (out_dir / f"{stem}.gcode.3mf", out_dir / f"{stem}.json"):
+        old.unlink(missing_ok=True)   # never leave a stale slice to open by mistake
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         for ours, flat in settings.items():
