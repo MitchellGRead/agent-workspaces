@@ -19,9 +19,9 @@ How an agent works here is in [`../AGENTS.md`](../AGENTS.md).
 
 ## Plans
 
-| Plan | Status |
+| Plan | Covers |
 |---|---|
-| [{{what.md}}](plans/{{what.md}}) | {{draft, in progress or done}} |
+| [{{what.md}}](plans/{{what.md}}) | {{the work it plans}} |
 
 ## System
 

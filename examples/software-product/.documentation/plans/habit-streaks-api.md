@@ -1,6 +1,6 @@
 # Plan: the habit streaks API
 
-**Status:** done. All three steps are built. **Updated:** 2026-12-22.
+**Status:** done. Every step is built. **Updated:** 2026-12-22.
 
 ## Goal
 
@@ -83,11 +83,13 @@ return a 400 if the body isn't a JSON object.
 
 ## Steps
 
-Each step is one PR and follows [the SOP](../sop/change-the-api.md).
+Steps 1 to 3 are one PR each and follow [the SOP](../sop/change-the-api.md).
 
 1. **Skeleton:** project setup, `GET /health` with its test, `pnpm check`, and CI.
 2. **Check-ins:** the database, `POST /habits` and `POST /habits/:id/check-ins`.
 3. **Streaks:** the streak function and `GET /habits/:id/streak`.
+4. **Close the plan:** its lasting choices are decisions 0001 to 0003. The API is small
+   enough for the Map in `AGENTS.md`, so it has no system doc.
 
 ## How we'll know it worked
 

@@ -13,7 +13,8 @@ unambiguous for the next person or agent.}}
 
 ## Why
 
-- {{The reason, in the owner's words where possible}}
+- {{The reason, in the owner's words where possible. If the owner didn't give or confirm it,
+  start with "The agent's reading, not confirmed:"}}
 
 ## What it costs
 

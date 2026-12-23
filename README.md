@@ -19,6 +19,10 @@ kind of work, and three example workspaces made with it.
 Writing and taste-led work need you to look. Most work is a mix. The rule:
 **automate what you can; for the rest, decide where you'll check.**
 
+**Boundaries are for what's hard to undo.** The agent stops before it sends, publishes,
+spends or deletes for good, unless you approved that step in advance. For anything easy to undo, it makes a reasonable choice, tells
+you, and keeps going.
+
 **Where things live:**
 
 | | `AGENTS.md` | `.documentation/` | Skills |
@@ -37,8 +41,9 @@ Copy `skills/setup-workspace/` into your agent's skills folder:
 Then open the folder you want to set up and ask: *"set up this workspace"*, or
 *"add an area for marketing"* in a workspace that already has an `AGENTS.md`.
 
-The agent reads the folder first, asks you about one pillar at a time, plays the
-setup back, and writes `AGENTS.md`, `CLAUDE.md` (one line that points Claude Code
+The agent reads the folder, looks into how this kind of work is done well, and talks
+through ideas with you. Then it asks only what's still open, plays the setup back, and
+writes `AGENTS.md`, `CLAUDE.md` (one line that points Claude Code
 at `AGENTS.md`) and `.documentation/`. Then it suggests a first real task. Your
 corrections on that task are what make the workspace good.
 
