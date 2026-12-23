@@ -1,8 +1,30 @@
-# {{Workspace name}}: processes
+# {{Workspace name}}: docs
 
-How-tos and decisions for the person doing the work. How an agent works here is in
-[`../AGENTS.md`](../AGENTS.md).
+Docs for the person doing the work: processes, decisions, plans and how things work.
+How an agent works here is in [`../AGENTS.md`](../AGENTS.md).
+
+<!-- Delete a heading that has no docs yet. Put it back when the first one is written. -->
+
+## Processes
 
 | Doc | Use it when |
 |---|---|
-| [{{sop-file.md}}]({{sop-file.md}}) | {{when to follow it}} |
+| [{{what.md}}](sop/{{what.md}}) | {{when to follow it}} |
+
+## Decisions
+
+| Record | Read it before |
+|---|---|
+| [{{0001-what.md}}](decisions/{{0001-what.md}}) | {{the work it affects}} |
+
+## Plans
+
+| Plan | Status |
+|---|---|
+| [{{what.md}}](plans/{{what.md}}) | {{draft, in progress or done}} |
+
+## System
+
+| Doc | Covers |
+|---|---|
+| [{{what.md}}](system/{{what.md}}) | {{which part}} |
