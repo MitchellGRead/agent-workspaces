@@ -176,6 +176,7 @@ From `templates/` next to this file:
 | `.documentation/plans/<what>.md` | `templates/plan.md` | Only when the owner described a larger piece of work coming up |
 | `.documentation/system/<what>.md` | `templates/system.md` | Only when the folder already holds something too complex for a row in the Map |
 | Folders and starter files the process needs, e.g. `drafts/` | no template | When the playback listed them. Git drops empty folders, so put a short `README.md` in each |
+| `.gitignore` | no template | When the work makes files a command can rebuild (builds, exports, renders, caches such as `__pycache__/`) or keeps local state. Those are made on each machine, never committed; the Map row for their folder says "generated, gitignored" |
 | Root `AGENTS.md`, "Areas" table | one row | Add-area mode only |
 
 `system/` docs describe how something works **now**: its parts, how they connect, and
@@ -216,6 +217,8 @@ Before you hand back:
   checked yet".
 - Nothing depends on a file outside the workspace, including any folder or repo the
   owner pointed you to. Tools that live on the machine are named, with how to get them.
+- After running the checks, `git status` shows nothing they generated: outputs and caches
+  are gitignored.
 - Every "stop and ask" is for something hard to undo or harmful if wrong, or the owner
   asked for it. No boundary forbids a step the process needs.
 - Everything under "Already approved" has the owner's clear yes behind it.
