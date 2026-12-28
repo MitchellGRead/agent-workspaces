@@ -22,7 +22,10 @@
    floating? Other views (`--view front`, `side`, `top`) when a feature is hidden.
 5. **Slice.** `uv run python tools/slice.py models/<part>/out/<name>.3mf` must print
    `PASS`. On an overhang warning, the agent either reorients the part or turns supports
-   on in its `slice.toml`, and says which and why.
+   on in its `slice.toml`, and says which and why. On a part's first slice, and after
+   any change to `printer/`, `tools/slice.py` or Bambu Studio, the agent opens the
+   sliced file once and confirms it has the P2S start G-code and the part's settings:
+   `PASS` only means Bambu Studio exited clean.
 6. **Hand over.** The agent shows me the render, the self-check and slice output, and
    says whether the part is complex: supports on, several parts on a plate, walls or
    features under about 1 mm, or a tight fit.

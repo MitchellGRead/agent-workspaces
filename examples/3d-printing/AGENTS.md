@@ -14,6 +14,7 @@ the fit. Not here: printer firmware, and sending jobs to the printer.
 | `models/<part>/` | One folder per part: `<name>.py` builds it, `slice.toml` sets its walls, infill and supports. `out/` is generated and gitignored |
 | `tools/` | `mesh.py` (watertight export), `self_check.py`, `render.py` (+ `blender_scene.py`, run inside Blender), `slice.py` |
 | `printer/` | Printer, process and filament settings: a Bambu Studio system preset each, plus what we change |
+| `.claude/skills/prepare-print/` | Skill: build, self-check, render, slice and hand over one part (SOP steps 2–6). `.agents/skills/` links to it for Codex |
 
 ## Tools and commands
 
@@ -75,9 +76,9 @@ A yes covers that one action, not the next one like it.
   prints `PASS` on its 3MF (it fails on any slicer warning, or overhangs with supports off).
 - **What they miss:** `self_check` passes a part with the wrong size or a missing
   feature; only the plan and the render catch that. `slice` passes when Bambu Studio
-  exits clean, even if a preset didn't apply: after changing `printer/` or `slice.py`,
-  open `Metadata/project_settings.config` in the sliced `.gcode.3mf` once and confirm
-  the values. Neither can tell whether it fits; only the print does.
+  exits clean, even if a preset didn't apply: on a part's first slice, and after changing
+  `printer/`, `slice.py` or Bambu Studio, open the sliced `.gcode.3mf` once and confirm
+  its settings and P2S start G-code. Neither can tell whether it fits; only the print does.
 - **Self-check:** read the render: it matches the plan, sits flat, nothing missing or
   floating. The size from the self-check matches the plan's dimensions.
 - **Owner's gate:** I decide whether to print, from the render and slice report. A complex
